@@ -1,0 +1,26 @@
+item_id,item,category,quantity,unit,location,last_updated
+INV-001,Runestone core,wards,1,pcs,Charms store,2004-09-21
+INV-002,RC-200 rune-chalk,wards,5,sticks,Charms store,2004-11-06
+INV-003,Ward monitoring crystal,wards,4,pcs,Charms store,2004-10-14
+INV-004,Pepper-Up Potion,hospital,34,vials,Hospital wing,2004-11-26
+INV-005,Skele-Gro,hospital,6,bottles,Hospital wing,2004-10-27
+INV-006,Chocolate bars,hospital,18,pcs,Hospital wing medicine cabinet,2004-12-03
+INV-007,Bezoars,potions,40,pcs,Potions store,2004-10-22
+INV-008,Lacewing flies,potions,0.6,kg,Store Cupboard 2,2004-10-22
+INV-009,Moonstone powder,potions,0.3,kg,Store Cupboard 2,2004-10-22
+INV-010,Empty potion vials,potions,210,pcs,Potions store,2004-11-15
+INV-011,Dragon-dung fertiliser,greenhouse,1,crates,Greenhouse shed,2004-10-20
+INV-012,Mature mandrakes,greenhouse,24,pcs,Greenhouse 3,2004-11-19
+INV-013,Earmuffs,greenhouse,30,pairs,Greenhouse 3,2004-09-03
+INV-014,Fungus-repelling solution,greenhouse,0.8,litres,Greenhouse shed,2004-09-27
+INV-015,Pumpkins (harvested),kitchen,120.3,kg,Kitchens,2004-11-22
+INV-016,Pumpkin juice,kitchen,85,litres,Kitchens,2004-12-01
+INV-017,Treacle tart portions,kitchen,140,portions,Kitchens,2004-12-01
+INV-018,Floo powder,communications,3.5,kg,Headmistress's office,2004-11-15
+INV-019,Owl treats,communications,12,kg,Owlery,2004-11-15
+INV-020,School broomsticks,quidditch,18,pcs,Broom shed,2004-10-27
+INV-021,Quidditch ball set,quidditch,2,sets,Broom shed,2004-10-27
+INV-022,Niffler feed,creatures,4,kg,Hagrid's hut,2004-10-14
+INV-023,Flobberworm lettuce,creatures,6,kg,Hagrid's hut,2004-10-31
+INV-024,Parchment,general,1200,sheets,Main store,2004-11-02
+INV-025,Enchanted chess set,general,1,sets,Staff room,2004-11-02

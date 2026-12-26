@@ -1,0 +1,820 @@
+[
+  {
+    "source_id":"castle_logs_autumn_2004.txt#entry_01",
+    "term":"autumn",
+    "author":"Minerva McGonagall",
+    "date":1093996800000,
+    "tags":[
+      "ops"
+    ],
+    "item":"student",
+    "quantity":312.0,
+    "unit":"count",
+    "event":"arrived",
+    "scope":"total",
+    "evidence":"All 312 students arrived"
+  },
+  {
+    "source_id":"castle_logs_autumn_2004.txt#entry_02",
+    "term":"autumn",
+    "author":"Neville Longbottom",
+    "date":1094169600000,
+    "tags":[
+      "greenhouse"
+    ],
+    "item":"mandrake seedling",
+    "quantity":40.0,
+    "unit":"count",
+    "event":"stocked",
+    "scope":"total",
+    "evidence":"40 of them on benches A and B in greenhouse 3."
+  },
+  {
+    "source_id":"castle_logs_autumn_2004.txt#entry_02",
+    "term":"autumn",
+    "author":"Neville Longbottom",
+    "date":1094169600000,
+    "tags":[
+      "greenhouse"
+    ],
+    "item":"greenhouse 3 temperature",
+    "quantity":14.0,
+    "unit":"c",
+    "event":"temperature",
+    "scope":"individual",
+    "evidence":"14C"
+  },
+  {
+    "source_id":"castle_logs_autumn_2004.txt#entry_03",
+    "term":"autumn",
+    "author":"Filius Flitwick",
+    "date":1094515200000,
+    "tags":[
+      "greenhouse",
+      "wards"
+    ],
+    "item":"temperature",
+    "quantity":19.0,
+    "unit":"c",
+    "event":"climbing",
+    "scope":"individual",
+    "evidence":"Temperature is climbing back to 19C."
+  },
+  {
+    "source_id":"castle_logs_autumn_2004.txt#entry_06",
+    "term":"autumn",
+    "author":"Minerva McGonagall",
+    "date":1095206400000,
+    "tags":[
+      "ops",
+      "lockdown"
+    ],
+    "item":"lockdown",
+    "quantity":1.0,
+    "unit":"level",
+    "event":"declared",
+    "scope":"individual",
+    "evidence":"Level 1"
+  },
+  {
+    "source_id":"castle_logs_autumn_2004.txt#entry_06",
+    "term":"autumn",
+    "author":"Minerva McGonagall",
+    "date":1095206400000,
+    "tags":[
+      "ops",
+      "lockdown"
+    ],
+    "item":"storm",
+    "quantity":30.0,
+    "unit":"hour",
+    "event":"passed",
+    "scope":"total",
+    "evidence":"30 hours"
+  },
+  {
+    "source_id":"castle_logs_autumn_2004.txt#entry_07",
+    "term":"autumn",
+    "author":"Filius Flitwick",
+    "date":1095638400000,
+    "tags":[
+      "wards"
+    ],
+    "item":"ward",
+    "quantity":81.0,
+    "unit":"%",
+    "event":"coverage",
+    "scope":"total",
+    "evidence":"overall ward coverage is at 81%"
+  },
+  {
+    "source_id":"castle_logs_autumn_2004.txt#entry_07",
+    "term":"autumn",
+    "author":"Filius Flitwick",
+    "date":1095638400000,
+    "tags":[
+      "wards"
+    ],
+    "item":"core",
+    "quantity":2.0,
+    "unit":"count",
+    "event":"hold",
+    "scope":"individual",
+    "evidence":"We hold 2 spare cores in the Charms store"
+  },
+  {
+    "source_id":"castle_logs_autumn_2004.txt#entry_08",
+    "term":"autumn",
+    "author":"Filius Flitwick",
+    "date":1095724800000,
+    "tags":[
+      "wards"
+    ],
+    "item":"time",
+    "quantity":5.0,
+    "unit":"hour",
+    "event":"took",
+    "scope":"individual",
+    "evidence":"It took about 5 hours."
+  },
+  {
+    "source_id":"castle_logs_autumn_2004.txt#entry_10",
+    "term":"autumn",
+    "author":"Neville Longbottom",
+    "date":1096243200000,
+    "tags":[
+      "greenhouse"
+    ],
+    "item":"seedlings",
+    "quantity":6.0,
+    "unit":"count",
+    "event":"removed",
+    "scope":"individual",
+    "evidence":"removed 6 seedlings"
+  },
+  {
+    "source_id":"castle_logs_autumn_2004.txt#entry_11",
+    "term":"autumn",
+    "author":"Argus Filch",
+    "date":1096416000000,
+    "tags":[
+      "discipline",
+      "hospital-wing"
+    ],
+    "item":"bar",
+    "quantity":3.0,
+    "unit":"count",
+    "event":"decrease",
+    "scope":"component",
+    "evidence":"down by 3 bars"
+  },
+  {
+    "source_id":"castle_logs_autumn_2004.txt#entry_15",
+    "term":"autumn",
+    "author":"Minerva McGonagall",
+    "date":1097539200000,
+    "tags":[
+      "ops",
+      "lockdown",
+      "wards"
+    ],
+    "item":"level",
+    "quantity":2.0,
+    "unit":"level",
+    "event":"declared",
+    "scope":"total",
+    "evidence":"Level 2 lockdown"
+  },
+  {
+    "source_id":"castle_logs_autumn_2004.txt#entry_16",
+    "term":"autumn",
+    "author":"Rubeus Hagrid",
+    "date":1097712000000,
+    "tags":[
+      "grounds",
+      "creatures"
+    ],
+    "item":"lockdown",
+    "quantity":2.0,
+    "unit":"day",
+    "event":"lifted",
+    "scope":"total",
+    "evidence":"lockdown lifted after 2 days"
+  },
+  {
+    "source_id":"castle_logs_autumn_2004.txt#entry_16",
+    "term":"autumn",
+    "author":"Rubeus Hagrid",
+    "date":1097712000000,
+    "tags":[
+      "grounds",
+      "creatures"
+    ],
+    "item":"gold foil choc wrappers",
+    "quantity":3.0,
+    "unit":"count",
+    "event":"found",
+    "scope":"component",
+    "evidence":"3 gold foil choc wrappers"
+  },
+  {
+    "source_id":"castle_logs_autumn_2004.txt#entry_17",
+    "term":"autumn",
+    "author":"Rubeus Hagrid",
+    "date":1098057600000,
+    "tags":[
+      "grounds",
+      "harvest"
+    ],
+    "item":"pumpkin",
+    "quantity":140.5,
+    "unit":"kg",
+    "event":"harvest",
+    "scope":"total",
+    "evidence":"first pumpkin harvest, patch 1: 140.5 kg!!"
+  },
+  {
+    "source_id":"castle_logs_autumn_2004.txt#entry_17",
+    "term":"autumn",
+    "author":"Rubeus Hagrid",
+    "date":1098057600000,
+    "tags":[
+      "grounds",
+      "harvest"
+    ],
+    "item":"pumpkin",
+    "quantity":38.0,
+    "unit":"kg",
+    "event":"weigh",
+    "scope":"individual",
+    "evidence":"Big Bertha on her own weighed 38 kg."
+  },
+  {
+    "source_id":"castle_logs_autumn_2004.txt#entry_21",
+    "term":"autumn",
+    "author":"Poppy Pomfrey",
+    "date":1098835200000,
+    "tags":[
+      "hospital-wing",
+      "quidditch",
+      "policy"
+    ],
+    "item":"practice",
+    "quantity":2.0,
+    "unit":"hour",
+    "event":"capped",
+    "scope":"total",
+    "evidence":"capped at 2 hours"
+  },
+  {
+    "source_id":"castle_logs_autumn_2004.txt#entry_21",
+    "term":"autumn",
+    "author":"Poppy Pomfrey",
+    "date":1098835200000,
+    "tags":[
+      "hospital-wing",
+      "quidditch",
+      "policy"
+    ],
+    "item":"handbook",
+    "quantity":3.0,
+    "unit":"hour",
+    "event":"limit",
+    "scope":"total",
+    "evidence":"3 hours"
+  },
+  {
+    "source_id":"castle_logs_autumn_2004.txt#entry_22",
+    "term":"autumn",
+    "author":"Rubeus Hagrid",
+    "date":1099180800000,
+    "tags":[
+      "grounds",
+      "harvest"
+    ],
+    "item":"pumpkin",
+    "quantity":98.0,
+    "unit":"kg",
+    "event":"harvest",
+    "scope":"total",
+    "evidence":"98.0 kg"
+  },
+  {
+    "source_id":"castle_logs_autumn_2004.txt#entry_24",
+    "term":"autumn",
+    "author":"Filius Flitwick",
+    "date":1099699200000,
+    "tags":[
+      "wards"
+    ],
+    "item":"ws-3",
+    "quantity":40.0,
+    "unit":"minute",
+    "event":"back up",
+    "scope":"individual",
+    "evidence":"WS-3 back up in 40 minutes."
+  },
+  {
+    "source_id":"castle_logs_autumn_2004.txt#entry_24",
+    "term":"autumn",
+    "author":"Filius Flitwick",
+    "date":1099699200000,
+    "tags":[
+      "wards"
+    ],
+    "item":"ward coverage",
+    "quantity":95.0,
+    "unit":"%",
+    "event":"coverage",
+    "scope":"individual",
+    "evidence":"Ward coverage never dropped below 95%."
+  },
+  {
+    "source_id":"castle_logs_autumn_2004.txt#entry_25",
+    "term":"autumn",
+    "author":"Minerva McGonagall",
+    "date":1100044800000,
+    "tags":[
+      "ops",
+      "lockdown"
+    ],
+    "item":"lockdown",
+    "quantity":20.0,
+    "unit":"hour",
+    "event":"duration",
+    "scope":"total",
+    "evidence":"20 hours"
+  },
+  {
+    "source_id":"castle_logs_autumn_2004.txt#entry_27",
+    "term":"autumn",
+    "author":"Neville Longbottom",
+    "date":1100822400000,
+    "tags":[
+      "greenhouse",
+      "harvest"
+    ],
+    "item":"mandrake",
+    "quantity":24.0,
+    "unit":"count",
+    "event":"harvest",
+    "scope":"total",
+    "evidence":"24 mature mandrakes"
+  },
+  {
+    "source_id":"castle_logs_autumn_2004.txt#entry_28",
+    "term":"autumn",
+    "author":"Rubeus Hagrid",
+    "date":1101081600000,
+    "tags":[
+      "grounds",
+      "harvest"
+    ],
+    "item":"pumpkin",
+    "quantity":162.3,
+    "unit":"kg",
+    "event":"harvest",
+    "scope":"total",
+    "evidence":"162.3 kg"
+  },
+  {
+    "source_id":"castle_logs_autumn_2004.txt#entry_31",
+    "term":"autumn",
+    "author":"Filius Flitwick",
+    "date":1102291200000,
+    "tags":[
+      "wards",
+      "maintenance"
+    ],
+    "item":"ws-1",
+    "quantity":88.0,
+    "unit":"%",
+    "event":"strength",
+    "scope":"individual",
+    "evidence":"WS-1 88%"
+  },
+  {
+    "source_id":"castle_logs_autumn_2004.txt#entry_31",
+    "term":"autumn",
+    "author":"Filius Flitwick",
+    "date":1102291200000,
+    "tags":[
+      "wards",
+      "maintenance"
+    ],
+    "item":"ws-2",
+    "quantity":97.0,
+    "unit":"%",
+    "event":"strength",
+    "scope":"individual",
+    "evidence":"WS-2 97%"
+  },
+  {
+    "source_id":"castle_logs_autumn_2004.txt#entry_31",
+    "term":"autumn",
+    "author":"Filius Flitwick",
+    "date":1102291200000,
+    "tags":[
+      "wards",
+      "maintenance"
+    ],
+    "item":"ws-3",
+    "quantity":81.0,
+    "unit":"%",
+    "event":"strength",
+    "scope":"individual",
+    "evidence":"WS-3 81%"
+  },
+  {
+    "source_id":"castle_logs_autumn_2004.txt#entry_31",
+    "term":"autumn",
+    "author":"Filius Flitwick",
+    "date":1102291200000,
+    "tags":[
+      "wards",
+      "maintenance"
+    ],
+    "item":"ws-4",
+    "quantity":93.0,
+    "unit":"%",
+    "event":"strength",
+    "scope":"individual",
+    "evidence":"WS-4 93%"
+  },
+  {
+    "source_id":"castle_logs_autumn_2004.txt#entry_31",
+    "term":"autumn",
+    "author":"Filius Flitwick",
+    "date":1102291200000,
+    "tags":[
+      "wards",
+      "maintenance"
+    ],
+    "item":"core",
+    "quantity":1.0,
+    "unit":"count",
+    "event":"stock",
+    "scope":"individual",
+    "evidence":"Only 1 spare core in stock"
+  },
+  {
+    "source_id":"castle_logs_autumn_2004.txt#entry_31",
+    "term":"autumn",
+    "author":"Filius Flitwick",
+    "date":1102291200000,
+    "tags":[
+      "wards",
+      "maintenance"
+    ],
+    "item":"core",
+    "quantity":4.0,
+    "unit":"count",
+    "event":"request",
+    "scope":"individual",
+    "evidence":"requesting 4 more"
+  },
+  {
+    "source_id":"castle_logs_autumn_2004.txt#entry_32",
+    "term":"autumn",
+    "author":"Minerva McGonagall",
+    "date":1102550400000,
+    "tags":[
+      "ops",
+      "supplies"
+    ],
+    "item":"runestone core",
+    "quantity":4.0,
+    "unit":"count",
+    "event":"request",
+    "scope":"total",
+    "evidence":"4 runestone cores"
+  },
+  {
+    "source_id":"castle_logs_autumn_2004.txt#entry_32",
+    "term":"autumn",
+    "author":"Minerva McGonagall",
+    "date":1102550400000,
+    "tags":[
+      "ops",
+      "supplies"
+    ],
+    "item":"rc-200 rune-chalk stick",
+    "quantity":10.0,
+    "unit":"count",
+    "event":"request",
+    "scope":"total",
+    "evidence":"10 sticks of RC-200 rune-chalk"
+  },
+  {
+    "source_id":"castle_logs_autumn_2004.txt#entry_32",
+    "term":"autumn",
+    "author":"Minerva McGonagall",
+    "date":1102550400000,
+    "tags":[
+      "ops",
+      "supplies"
+    ],
+    "item":"chocolate bar",
+    "quantity":60.0,
+    "unit":"count",
+    "event":"request",
+    "scope":"total",
+    "evidence":"60 chocolate bars"
+  },
+  {
+    "source_id":"castle_logs_autumn_2004.txt#entry_32",
+    "term":"autumn",
+    "author":"Minerva McGonagall",
+    "date":1102550400000,
+    "tags":[
+      "ops",
+      "supplies"
+    ],
+    "item":"signature",
+    "quantity":7.0,
+    "unit":"count",
+    "event":"petition",
+    "scope":"component",
+    "evidence":"7 of 7 signatures"
+  },
+  {
+    "source_id":"castle_logs_spring_2004.txt#entry_01",
+    "term":"spring",
+    "author":"Minerva McGonagall",
+    "date":1073347200000,
+    "tags":[
+      "ops"
+    ],
+    "item":"student",
+    "quantity":305.0,
+    "unit":"count",
+    "event":"returned",
+    "scope":"total",
+    "evidence":"305 students returned after the holidays."
+  },
+  {
+    "source_id":"castle_logs_spring_2004.txt#entry_02",
+    "term":"spring",
+    "author":"Filius Flitwick",
+    "date":1074038400000,
+    "tags":[
+      "wards"
+    ],
+    "item":"hour",
+    "quantity":1.0,
+    "unit":"hour",
+    "event":"back to normal",
+    "scope":"individual",
+    "evidence":"about 1 hour"
+  },
+  {
+    "source_id":"castle_logs_spring_2004.txt#entry_04",
+    "term":"spring",
+    "author":"Minerva McGonagall",
+    "date":1075161600000,
+    "tags":[
+      "ops",
+      "lockdown"
+    ],
+    "item":"lockdown",
+    "quantity":1.0,
+    "unit":"level",
+    "event":"declared",
+    "scope":"total",
+    "evidence":"Level 1 lockdown"
+  },
+  {
+    "source_id":"castle_logs_spring_2004.txt#entry_04",
+    "term":"spring",
+    "author":"Minerva McGonagall",
+    "date":1075161600000,
+    "tags":[
+      "ops",
+      "lockdown"
+    ],
+    "item":"duration",
+    "quantity":2.0,
+    "unit":"day",
+    "event":"lifted",
+    "scope":"total",
+    "evidence":"2 days"
+  },
+  {
+    "source_id":"castle_logs_spring_2004.txt#entry_05",
+    "term":"spring",
+    "author":"Horace Slughorn",
+    "date":1075766400000,
+    "tags":[
+      "potions"
+    ],
+    "item":"vial",
+    "quantity":40.0,
+    "unit":"count",
+    "event":"sent",
+    "scope":"total",
+    "evidence":"40 vials sent to the hospital wing"
+  },
+  {
+    "source_id":"castle_logs_spring_2004.txt#entry_06",
+    "term":"spring",
+    "author":"Poppy Pomfrey",
+    "date":1076371200000,
+    "tags":[
+      "hospital-wing",
+      "quidditch"
+    ],
+    "item":"practice",
+    "quantity":4.0,
+    "unit":"hour",
+    "event":"practise",
+    "scope":"total",
+    "evidence":"practising for the full 4 hours"
+  },
+  {
+    "source_id":"castle_logs_spring_2004.txt#entry_07",
+    "term":"spring",
+    "author":"Neville Longbottom",
+    "date":1077062400000,
+    "tags":[
+      "greenhouse"
+    ],
+    "item":"warming charm",
+    "quantity":20.0,
+    "unit":"c",
+    "event":"checked",
+    "scope":"individual",
+    "evidence":"warming charm, 20C"
+  },
+  {
+    "source_id":"castle_logs_spring_2004.txt#entry_08",
+    "term":"spring",
+    "author":"Filius Flitwick",
+    "date":1078185600000,
+    "tags":[
+      "wards"
+    ],
+    "item":"ward stone",
+    "quantity":25.0,
+    "unit":"minute",
+    "event":"back up",
+    "scope":"individual",
+    "evidence":"25 minutes"
+  },
+  {
+    "source_id":"castle_logs_spring_2004.txt#entry_10",
+    "term":"spring",
+    "author":"Rubeus Hagrid",
+    "date":1080518400000,
+    "tags":[
+      "grounds"
+    ],
+    "item":"patch",
+    "quantity":3.0,
+    "unit":"count",
+    "event":"has",
+    "scope":"individual",
+    "evidence":"patch 3 has the best soil"
+  },
+  {
+    "source_id":"castle_logs_spring_2004.txt#entry_11",
+    "term":"spring",
+    "author":"Filius Flitwick",
+    "date":1081728000000,
+    "tags":[
+      "wards",
+      "maintenance"
+    ],
+    "item":"ws-1",
+    "quantity":91.0,
+    "unit":"%",
+    "event":"core strength",
+    "scope":"individual",
+    "evidence":"WS-1 91%"
+  },
+  {
+    "source_id":"castle_logs_spring_2004.txt#entry_11",
+    "term":"spring",
+    "author":"Filius Flitwick",
+    "date":1081728000000,
+    "tags":[
+      "wards",
+      "maintenance"
+    ],
+    "item":"ws-2",
+    "quantity":84.0,
+    "unit":"%",
+    "event":"core strength",
+    "scope":"individual",
+    "evidence":"WS-2 84%"
+  },
+  {
+    "source_id":"castle_logs_spring_2004.txt#entry_11",
+    "term":"spring",
+    "author":"Filius Flitwick",
+    "date":1081728000000,
+    "tags":[
+      "wards",
+      "maintenance"
+    ],
+    "item":"ws-3",
+    "quantity":90.0,
+    "unit":"%",
+    "event":"core strength",
+    "scope":"individual",
+    "evidence":"WS-3 90%"
+  },
+  {
+    "source_id":"castle_logs_spring_2004.txt#entry_11",
+    "term":"spring",
+    "author":"Filius Flitwick",
+    "date":1081728000000,
+    "tags":[
+      "wards",
+      "maintenance"
+    ],
+    "item":"ws-4",
+    "quantity":95.0,
+    "unit":"%",
+    "event":"core strength",
+    "scope":"individual",
+    "evidence":"WS-4 95%"
+  },
+  {
+    "source_id":"castle_logs_spring_2004.txt#entry_11",
+    "term":"spring",
+    "author":"Filius Flitwick",
+    "date":1081728000000,
+    "tags":[
+      "wards",
+      "maintenance"
+    ],
+    "item":"runestone core",
+    "quantity":2.0,
+    "unit":"count",
+    "event":"hold",
+    "scope":"total",
+    "evidence":"2 spare runestone cores"
+  },
+  {
+    "source_id":"castle_logs_spring_2004.txt#entry_12",
+    "term":"spring",
+    "author":"Poppy Pomfrey",
+    "date":1082937600000,
+    "tags":[
+      "hospital-wing"
+    ],
+    "item":"chocolate",
+    "quantity":30.0,
+    "unit":"bars",
+    "event":"stock check",
+    "scope":"total",
+    "evidence":"30 bars"
+  },
+  {
+    "source_id":"castle_logs_spring_2004.txt#entry_12",
+    "term":"spring",
+    "author":"Poppy Pomfrey",
+    "date":1082937600000,
+    "tags":[
+      "hospital-wing"
+    ],
+    "item":"pepper-up",
+    "quantity":22.0,
+    "unit":"vials",
+    "event":"stock check",
+    "scope":"total",
+    "evidence":"22 vials"
+  },
+  {
+    "source_id":"castle_logs_spring_2004.txt#entry_14",
+    "term":"spring",
+    "author":"Minerva McGonagall",
+    "date":1085702400000,
+    "tags":[
+      "ops",
+      "policy"
+    ],
+    "item":"practice limit",
+    "quantity":4.0,
+    "unit":"hour",
+    "event":"limit",
+    "scope":"total",
+    "evidence":"4 hours"
+  },
+  {
+    "source_id":"castle_logs_spring_2004.txt#entry_14",
+    "term":"spring",
+    "author":"Minerva McGonagall",
+    "date":1085702400000,
+    "tags":[
+      "ops",
+      "policy"
+    ],
+    "item":"practice limit",
+    "quantity":3.0,
+    "unit":"hour",
+    "event":"limit",
+    "scope":"total",
+    "evidence":"3 hours"
+  }
+]

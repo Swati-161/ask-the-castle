@@ -1,0 +1,9 @@
+ollama
+python-dotenv
+transformers
+sentence-transformers 
+numpy
+groq
+pandas
+chromadb
+rank-bm25

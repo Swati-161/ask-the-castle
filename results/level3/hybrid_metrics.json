@@ -1,0 +1,21 @@
+{
+  "total_queries": 84,
+  "eligible_queries": 78,
+  "successful_retrievals": 40,
+  "retrieval_hit_rate": 0.5128205128205128,
+  "original_hit_rate": 0.7307692307692307,
+  "variant_hit_rate": 0.40384615384615385,
+  "average_context_tokens": 751.8452380952381,
+  "average_retrieval_latency": 0.0390789642336867,
+  "per_type_hit_rate": {
+    "version_conflict": 0.5833333333333334,
+    "multi_chunk": 0.5,
+    "multi_hop": 0.3333333333333333,
+    "keyword_lookup": 0.5555555555555556,
+    "metadata_filter": 0.5,
+    "aggregation": 0.7777777777777778,
+    "structured_lookup": 0.3333333333333333,
+    "prompt_injection": 0.6666666666666666,
+    "unanswerable": null
+  }
+}

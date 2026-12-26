@@ -1,0 +1,59 @@
+HOGWARTS - STAFF LOGS, SPRING TERM 2004
+Term start: 2004-01-06 (term day 1)
+Format: each entry starts with "### ENTRY nn" followed by a metadata line.
+
+### ENTRY 01
+date: 2004-01-06 | term_day: 1 | author: Minerva McGonagall | tags: ops
+Spring term has begun. 305 students returned after the holidays. A reminder to all staff: curfew remains 21:30, as set out in the 2003 handbook. Night patrol rota for this week: Argus and Horace.
+
+### ENTRY 02
+date: 2004-01-14 | term_day: 9 | author: Filius Flitwick | tags: wards
+Ward stone WS-2 at the North Tower raised alert W-31 (ward resonance high). The cause was a stash of fireworks some students had hidden in a North Tower alcove; their charms were interfering with the ward. Confiscated the fireworks and ran a harmonic recalibration. WS-2 back to normal in about 1 hour.
+
+### ENTRY 03
+date: 2004-01-20 | term_day: 15 | author: Rubeus Hagrid | tags: grounds
+snow everywhere. pumpkin patches are restin' under straw till spring. thinkin' I might get a Niffler come autumn, they're grand little fellas.
+
+### ENTRY 04
+date: 2004-01-27 | term_day: 22 | author: Minerva McGonagall | tags: ops, lockdown
+Heavy snowfall, drifts up to the castle windows on the ground floor. Declared a Level 1 lockdown: students in common rooms after 18:00, outdoor lessons cancelled. Lifted after 2 days.
+
+### ENTRY 05
+date: 2004-02-03 | term_day: 29 | author: Horace Slughorn | tags: potions
+Brewed Pepper-Up batch PB-098 for flu season. A lovely clear amber, exactly as the recipe intends. 40 vials sent to the hospital wing.
+
+### ENTRY 06
+date: 2004-02-10 | term_day: 36 | author: Poppy Pomfrey | tags: hospital-wing, quidditch
+Imogen Holt (Hufflepuff Keeper) broke her left arm falling from her broom during practice. Mended overnight with Skele-Gro. The team had been practising for the full 4 hours the handbook allows, in sleet. I would like to see shorter practices.
+
+### ENTRY 07
+date: 2004-02-18 | term_day: 44 | author: Neville Longbottom | tags: greenhouse
+repotted last year's mandrakes in greenhouse 3, earmuffs on, no fainting this time. checked the warming charm, 20C, all good.
+
+### ENTRY 08
+date: 2004-03-02 | term_day: 57 | author: Filius Flitwick | tags: wards
+Ward stone WS-1 in the East Wing raised alert W-12. Ice and frozen snow had crusted over the runes. Cleared them; WS-1 back up in 25 minutes.
+
+### ENTRY 09
+date: 2004-03-15 | term_day: 70 | author: Argus Filch | tags: discipline
+Peeves locked the trophy room from the inside and threw dungbombs at anyone who knocked. Took three hours to get him out. Mrs Norris is very upset.
+
+### ENTRY 10
+date: 2004-03-29 | term_day: 84 | author: Rubeus Hagrid | tags: grounds
+straw's off, planted pumpkin seeds in all three patches. patch 3 has the best soil, I reckon it'll do the biggest crop.
+
+### ENTRY 11
+date: 2004-04-12 | term_day: 98 | author: Filius Flitwick | tags: wards, maintenance
+Spring ward inspection. Core strength: WS-1 91%, WS-2 84%, WS-3 90%, WS-4 95%. WS-2 is the weakest and worth watching over the summer. We hold 2 spare runestone cores in the Charms store.
+
+### ENTRY 12
+date: 2004-04-26 | term_day: 112 | author: Poppy Pomfrey | tags: hospital-wing
+Monthly stock check. Chocolate: 30 bars in the medicine cabinet. Pepper-Up: 22 vials left from batch PB-098. Flu season is over.
+
+### ENTRY 13
+date: 2004-05-10 | term_day: 126 | author: Neville Longbottom | tags: greenhouse, storage
+ordered a crate of dragon-dung fertiliser for the autumn mandrakes, arriving in September. note to self: it has to go in the greenhouse shed, never near the potion stores.
+
+### ENTRY 14
+date: 2004-05-28 | term_day: 144 | author: Minerva McGonagall | tags: ops, policy
+End of term. The 2004 edition of the staff handbook has been approved and takes effect from the autumn term, replacing the 2003 edition. Main changes: curfew moves from 21:30 to 21:00, the Quidditch practice limit drops from 4 hours to 3 hours, and the W-47 procedure now requires replacing the runestone core.

@@ -1,0 +1,50 @@
+{
+  "total_queries": 84,
+  "eligible_queries": 78,
+  "successful_retrievals": 53,
+  "retrieval_hit_rate": 0.6794871794871795,
+  "original_hit_rate": 0.7307692307692307,
+  "variant_hit_rate": 0.6538461538461539,
+  "average_context_tokens": 632.8690476190476,
+  "average_retrieval_latency": 0.8300643040163864,
+  "per_type_hit_rate": {
+    "version_conflict": 0.8333333333333334,
+    "multi_chunk": 0.6666666666666666,
+    "multi_hop": 0.3333333333333333,
+    "keyword_lookup": 0.7777777777777778,
+    "metadata_filter": 0.8333333333333334,
+    "aggregation": 1.0,
+    "structured_lookup": 0.5,
+    "prompt_injection": 0.3333333333333333,
+    "unanswerable": null
+  },
+  "selected_routes": {
+    "rag": 63,
+    "aggregation": 13,
+    "inventory": 8
+  },
+  "executed_routes": {
+    "rag": 70,
+    "aggregation": 9,
+    "inventory": 5
+  },
+  "structured_attempts": 21,
+  "structured_successes": 14,
+  "structured_execution_rate": 0.6666666666666666,
+  "structured_fallback_rate": 0.08333333333333333,
+  "router_fallback_rate": 0,
+  "reference_citation_coverage": 0.4230769230769231,
+  "abstention_rate": 0.25,
+  "average_routing_latency": 1.5425946002651472,
+  "average_planning_latency": 0.49253818651223336,
+  "average_latency_seconds": 12.994648266428461,
+  "average_input_tokens": 1606.2261904761904,
+  "average_output_tokens": 225.64285714285714,
+  "screened_queries": 70,
+  "queries_with_flagged_chunks": 42,
+  "detection_rate": 0.6,
+  "total_flagged_chunks": 42,
+  "average_flagged_chunks": 0.5,
+  "prompt_injection_queries": 3,
+  "prompt_injection_detection_rate": 1
+}
