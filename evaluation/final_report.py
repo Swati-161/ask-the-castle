@@ -135,6 +135,7 @@ def generate_summary_table(results):
         ("Variant accuracy", "variant_accuracy", "percent"),
         ("Robustness", "strict_robustness", "percent"),
         ("Citation coverage", "reference_citation_coverage", "percent"),
+        ("Citation precision", "citation_precision", "percent"),
         ("Latency (s)", "average_latency_seconds", "number"),
         ("Context tokens", "average_context_tokens", "number"),
         ("Input tokens", "average_input_tokens", "number"),

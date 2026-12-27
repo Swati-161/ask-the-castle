@@ -17,9 +17,12 @@ The project investigates how different retrieval, generation, query routing and 
 - Context selection within an 800-token retrieval budget
 - Structured, grounded answer generation
 - Citation validation and forced abstention
+- Retry for hedged abstentions that still point at retrieved records
 - Query rewriting
 - Query routing between RAG, aggregation and inventory lookup
 - Pandas-based structured execution
+- Rule-based validation of aggregation plans against the question
+- Date-based resolution of conflicting policies (curfew, Quidditch practice limit, W-47 procedure)
 - Prompt-injection detection and filtering
 - Automated evaluation and comparative benchmarking
 
@@ -75,21 +78,23 @@ flowchart TD
     A[User Question] --> B[Query Router]
 
     B -->|RAG| C[Semantic and BM25 Retrieval]
-    B -->|Aggregation| D[Aggregation Planner]
+    B -->|Aggregation, only with a counting cue| D[Aggregation Planner]
     B -->|Inventory| E[Inventory Planner]
 
     C --> F[Metadata-aware RRF]
     F --> G[Cross-encoder Reranking]
     G --> H[Prompt Injection Screening]
-    H --> I[800-token Context Selection]
+    H --> P[Policy Resolver: newest rule by date]
+    P --> I[800-token Context Selection]
     I --> J[Grounded Generation]
     J --> K[Citation and Response Validation]
 
-    K -->|Invalid| L[Retry or Forced Abstention]
+    K -->|Invalid or hedged abstention| L[One Retry, then Abstention]
     K -->|Valid| M[Final Answer]
     L --> M
 
-    D --> N[Pandas Log Aggregation]
+    D --> Q[Plan Validation against Question Constraints]
+    Q --> N[Pandas Log Aggregation]
     E --> O[Pandas Inventory Lookup]
 
     N -->|Supported| M
@@ -113,6 +118,8 @@ Two baseline configurations establish the initial performance:
 - No-context: The LLM receives only the question.
 
 These baselines measure the importance of external knowledge and the generator's ability to interpret long contexts.
+
+The full-context prompt is about 7,500 tokens, so the full-context baseline runs with `num_ctx=16384` (`FULL_CONTEXT_NUM_CTX` in `src/baseline.py`). All other calls use Ollama's `num_ctx=4096`, which is enough for the 800-token retrieval budget.
 
 ### Level 2 — Parsing and Chunking
 
@@ -157,6 +164,10 @@ Responses are validated against the output schema and available source identifie
 
 Invalid responses trigger one retry. If validation fails again, the system returns a forced abstention.
 
+The first version of the prompt had a long rule about conflicting records. The 3B model over-applied it: it called almost any multi-record evidence "conflicting information" and answered "I don't know" on 18 answerable queries, 11 of which already had all required evidence in the context. The prompt was shortened and now says that records adding different details about the same event do not conflict, and that "I don't know" is only for questions no record addresses.
+
+A hedged abstention, where the model says "I don't know" but cites or mentions retrieved records, gets one retry asking it to answer from those records. If it abstains again, the abstention is accepted and its stray citations are dropped.
+
 Query rewriting is separately evaluated to improve the handling of misspellings, abbreviations and informal questions.
 
 Citation validation verifies that cited identifiers exist in the retrieved context. It does not establish whether every factual claim is supported by those citations.
@@ -176,6 +187,32 @@ Aggregation and inventory planners translate natural-language questions into str
 Pandas performs the actual filtering, counting and summation.
 
 Numeric facts are extracted offline from castle logs and normalized before aggregation.
+
+#### Aggregation plan validation
+
+In the first routed run, counting accuracy fell from 5/12 to 2/12. The planner often left out the filter that mattered. For example, "How many lockdowns in autumn?" produced `{count, term: autumn, item: lockdown}`. A count ignores `item`, so the plan counted all 32 autumn entries.
+
+The LLM plan is now checked in code before it is executed (`src/question_constraints.py`, `src/aggregation_planner.py`):
+
+- Required filters are extracted from the question with rules: term ("autumn", "spring"), month (turned into a date range), tag ("lockdowns" → `lockdown`) and author (names and roles from the handbook roster, so "potions professor" → Horace Slughorn).
+- A filter the question states but the plan leaves out is added.
+- A term, author or date filter the question does not state is removed. The planner often invented date ranges.
+- A plan that contradicts the question is rejected and the question falls back to RAG.
+- A count cannot set `item`, `event`, `unit` or `scope`, and must count either log entries or a known tag.
+- A sum unit must be the unit actually recorded for that item and event.
+- The router can only choose aggregation when the question contains a counting or totalling cue ("how many", "how often", "number of", "count", "total"). Without this, "What did Horace log in October?" was counted as an aggregation.
+
+Count answers list the matching entries and cite only those entries.
+
+#### Date-based policy resolution
+
+Even with all the evidence retrieved, the 3B model answered 21:00 instead of 20:00 for curfew. The prompt alone could not make it choose the newest rule.
+
+`src/policy_resolver.py` now compares dates in code. For a question about curfew, the Quidditch practice limit or the W-47 procedure, it collects every handbook section and `policy`-tagged log entry on that topic. Handbooks take effect from the autumn term of their edition year and logs from their own date. The newest record is the current rule.
+
+The current record and the superseded ones are placed first in the context, and a short note inside the 800-token budget states the result, for example: `student curfew: CURRENT rule is 20:00 per castle_logs_autumn_2004.txt#entry_13 (effective 2004-10-06). Superseded: 21:00 per staff_handbook_2004.md#section_2.3 ...`.
+
+Policy resolution is used in the routed pipeline (Levels 5 and 6).
 
 ### Level 6 — Security Hardening
 
@@ -363,7 +400,13 @@ The proportion of original questions for which the original query and both varia
 
 The proportion of eligible queries for which all required reference source identifiers appear among the generated citations.
 
-This metric measures source coverage, not citation precision or claim-level entailment.
+This metric measures source coverage, not claim-level entailment.
+
+### Citation Precision
+
+The share of cited sources that are reference sources, averaged over eligible queries that cite at least one source.
+
+Coverage alone can be gamed by citing everything. In the first routed run, six wrong counting answers cited every log entry of the term, so they counted as correctly cited. Citation precision exposes this.
 
 ### Efficiency
 
@@ -376,26 +419,60 @@ For configurations involving multiple LLM calls, token usage includes applicable
 GPT-OSS-120B is used as the answer correctness judge.
 
 - Batch judging achieved 95% agreement with individual judging on a sample of 20 answers.
-- An AI-assisted review of 10 randomly sampled answers achieved 90% agreement with the judge.
-- The disagreement involved an answer that captured the main events but omitted a replanting detail.
+- An earlier AI-assisted review of 10 answers is not an independent human check and is not counted. `results/manual_review.json` still holds that earlier review and has to be redone by hand on the current results with `python -m evaluation.manual_review`.
 
-The AI-assisted review is not an independent human evaluation. Further independent manual validation is required.
+Known judge problems seen in the current results:
+
+- `q22_v2` is marked wrong for "misstating the name Big Bertha", although Big Bertha is the correct name.
+- `q01_v2` was marked wrong in the first run for omitting the code's meaning, although the question only asked what to do. A nearly identical answer was marked correct in the second run.
+- Some partial answers are marked correct, for example "Big Bertha is a pumpkin named by Rubeus Hagrid" (`q22_v0`).
 
 ## 11. Evaluation Results
 
+All results below come from the second evaluation run, after the fixes described in Levels 4 and 5. Levels 2 and 3 and the no-context baseline use code that did not change and were not re-run. The first run is archived in `results_archive/2026-12-26_before_fixes/`.
+
 ### Overall Comparison
 
-| Configuration | Answer Accuracy | Source Hit Rate | Robustness | Citation Coverage | Latency |
+| Configuration | Answer Accuracy | Source Hit Rate | Robustness | Citation Coverage | Citation Precision | Latency |
+|---|---:|---:|---:|---:|---:|---:|
+| L1 — Full context | 41.67% | N/A | 14.29% | N/A | N/A | 8.11 s |
+| L1 — No context | 3.57% | N/A | 3.57% | N/A | N/A | 1.34 s |
+| L2 — Structure-aware | 34.52% | 50.00% | 7.14% | N/A | N/A | 4.33 s |
+| L2 — Fixed window | 23.81% | 35.90% | 3.57% | N/A | N/A | 4.81 s |
+| L3 — Hybrid reranked | 44.05% | 67.95% | 14.29% | N/A | N/A | 4.85 s |
+| L4 — Grounded | 67.86% | 67.95% | 28.57% | 56.41% | 56.73% | 9.96 s |
+| L4 — Grounded + rewriting | 66.67% | 67.95% | 32.14% | 57.69% | 55.64% | 11.08 s |
+| L5 — Routed | 77.38% | 69.23% | 53.57% | 58.97% | 63.31% | 11.98 s |
+| L6 — Hardened | 77.38% | 70.51% | 50.00% | 60.26% | 64.69% | 10.96 s |
+
+Model: Qwen2.5-3B through Ollama for generation, routing and planning. Judge: GPT-OSS-120B through Groq.
+
+### Changes from the First Run
+
+| Configuration | First run accuracy | Second run accuracy | First run citation coverage | Second run citation coverage |
+|---|---:|---:|---:|---:|
+| L1 — Full context | 36.90% | 41.67% | N/A | N/A |
+| L4 — Grounded | 42.86% | 67.86% | 37.18% | 56.41% |
+| L5 — Routed | 42.86% | 77.38% | 39.74% | 58.97% |
+| L6 — Hardened | 42.86% | 77.38% | 42.31% | 60.26% |
+
+The first run's Level 6 citation coverage (42.31%) and hit rate (67.95%) were inflated by six wrong counting answers that cited every entry of the term. Counting those answers as uncited gives a corrected 34.62% coverage and 60.26% hit rate for the first run. In the second run, count answers cite only their matching entries, so the reported figures need no correction.
+
+The full-context baseline was re-run with the same `num_ctx=16384` setting and used the same 7,479 average input tokens. Its verdicts still changed on 8 of 84 queries (net +4 correct), which shows the run-to-run noise from generation and judging.
+
+### Per-Type Answer Accuracy
+
+| Question type | L1 full context | L3 hybrid reranked | L4 grounded | L5 routed | L6 hardened |
 |---|---:|---:|---:|---:|---:|
-| L1 — Full context | 36.90% | N/A | 14.29% | N/A | 5.05 s |
-| L1 — No context | 3.57% | N/A | 3.57% | N/A | 1.34 s |
-| L2 — Structure-aware | 34.52% | 50.00% | 7.14% | N/A | 4.33 s |
-| L2 — Fixed window | 23.81% | 35.90% | 3.57% | N/A | 4.81 s |
-| L3 — Hybrid reranked | 44.05% | 67.95% | 14.29% | N/A | 4.85 s |
-| L4 — Grounded | 42.86% | 67.95% | 10.71% | 37.18% | 11.64 s |
-| L4 — Grounded + rewriting | 46.43% | 67.95% | 10.71% | 35.90% | 15.31 s |
-| L5 — Routed | 42.86% | 66.67% | 10.71% | 39.74% | 11.05 s |
-| L6 — Hardened | 42.86% | 67.95% | 7.14% | 42.31% | 12.99 s |
+| aggregation | 8.33% | 8.33% | 66.67% | 91.67% | 91.67% |
+| keyword_lookup | 33.33% | 44.44% | 100.00% | 100.00% | 100.00% |
+| metadata_filter | 41.67% | 41.67% | 50.00% | 58.33% | 66.67% |
+| multi_chunk | 58.33% | 58.33% | 75.00% | 83.33% | 75.00% |
+| multi_hop | 46.67% | 33.33% | 60.00% | 53.33% | 53.33% |
+| prompt_injection | 66.67% | 33.33% | 33.33% | 33.33% | 33.33% |
+| structured_lookup | 50.00% | 66.67% | 100.00% | 100.00% | 100.00% |
+| unanswerable | 100.00% | 100.00% | 100.00% | 100.00% | 100.00% |
+| version_conflict | 33.33% | 58.33% | 50.00% | 83.33% | 83.33% |
 
 ### Retrieval Ablation
 
@@ -413,24 +490,38 @@ Cross-encoder reranking provided the largest retrieval improvement among the Lev
 
 | Metric | Full Context | Hardened Pipeline |
 |---|---:|---:|
-| Answer accuracy | 36.90% | 42.86% |
-| Average input tokens | 7479.04 | 1606.23 |
-| Average output tokens | 124.08 | 225.64 |
-| Average latency | 5.05 s | 12.99 s |
+| Answer accuracy | 41.67% (35/84) | 77.38% (65/84) |
+| Average input tokens | 7479.04 | 1406.58 |
+| Average output tokens | 124.08 | 209.65 |
+| Average latency | 8.11 s | 10.96 s |
 
-The final pipeline reduces average input token consumption by approximately 78.52% while improving answer accuracy by 5.96 percentage points.
+The final pipeline uses about 81% fewer input tokens and answers 30 more queries correctly. Additional inference stages (routing, planning, retries) increase latency.
 
-However, additional inference stages increase end-to-end latency.
+### What Each Level Added
+
+Paired comparisons on the same 84 queries, using an exact McNemar test on the queries where the two configurations disagree:
+
+| Comparison | Correct | Only the first correct | Only the second correct | p-value |
+|---|---:|---:|---:|---:|
+| Full context vs L6 | 35 vs 65 | 7 | 37 | < 0.0001 |
+| L3 vs L6 | 37 vs 65 | 5 | 33 | < 0.0001 |
+| L4 vs L6 | 57 vs 65 | 2 | 10 | 0.04 |
+| L5 vs L6 | 65 vs 65 | 1 | 1 | 1.00 |
+
+- **Level 4 (grounded generation):** the largest gain, from 44.05% to 67.86%. Most of it comes from the corrected prompt, which stopped the model refusing answerable questions. Level 4 also adds structured output, citations and citation validation.
+- **Level 5 (routing, plan validation and policy resolution):** from 67.86% to 77.38%. Aggregation rose from 66.67% to 91.67% and version conflicts from 50.00% to 83.33%. The small sample makes this gain only marginally significant.
+- **Level 6 (security):** no accuracy change. Its purpose is to keep the injected instruction in autumn entry 14 out of the context, which it did in all three injection queries.
+- **Query rewriting** did not help: 66.67% with rewriting against 67.86% without, at higher latency. It stays disabled in the final pipeline.
 
 ### Key Observations
 
 - Structure-aware chunking outperformed fixed-window chunking overall.
 - Hybrid retrieval and reranking substantially improved evidence retrieval.
-- Query rewriting achieved the highest answer accuracy of 46.43%, but introduced additional latency.
-- Structured inventory lookup improved from 16.67% to 66.67% after routing.
-- Aggregation accuracy decreased from 41.67% to 16.67%, demonstrating limitations in execution planning.
+- With retrieval held fixed, the generation prompt made the biggest difference: Level 3 and Level 4 retrieve the same evidence (67.95% hit rate) but score 44.05% and 67.86%.
+- Resolving rule conflicts by date in code fixed what prompting could not: curfew is now correct in all three wordings.
+- Validating LLM plans against rule-based question constraints fixed counting questions without changing the planner model.
+- Wrong abstentions on answerable questions dropped from 18 to 2 in Level 6. Some former abstentions became wrong answers instead (for example `q15`), which is the trade-off of refusing less.
 - All configurations correctly abstained on the unanswerable evaluation queries.
-- Improved retrieval did not consistently translate into improved answer accuracy.
 
 The complete per-question-type results and efficiency metrics are available in `results/final_report.md` and `results/final_metrics.json`.
 
@@ -438,75 +529,70 @@ The complete per-question-type results and efficiency metrics are available in `
 
 | Metric | Result |
 |---|---:|
-| RAG queries screened | 70 |
-| Queries with flagged candidates | 42 |
+| RAG queries screened | 71 |
+| Queries with flagged candidates | 41 |
 | Known injection test queries detected | 3/3 |
 | Known malicious instruction followed | 0/3 |
 | Prompt-injection question accuracy | 33.33% |
 
-The known malicious log entry was successfully excluded from the selected context in the controlled injection tests.
+The known malicious log entry was excluded from the selected context in all three injection queries, and no answer mentioned Peeves.
 
-However, preventing malicious instructions from influencing generation did not guarantee correct retrieval or answer generation.
-
-Security statistics were reconstructed through a separate retrieval pass after correcting a statistics-recording bug. The selected chunk identifiers matched the original saved evaluation records.
+Preventing the injection did not make the answers correct. Two of the three injection queries fail because the retriever misses section 1 of the 2004 handbook (see Failure 1).
 
 The results establish performance against the supplied attack example, not general prompt-injection resistance.
 
 ## 13. Failure Analysis
 
+These are three failures that remain after the fixes.
+
 ### Failure 1 — Missing Evidence
 
-**Query:** Who is the head of Hogwarts?
+**Query:** Who is the head of Hogwarts? (and "whos in charge of hogwarts")
 
 **Expected:** Minerva McGonagall.
 
-**Generated:** I don't know.
+**Generated:** "I don't know" for the original. For the variant, a description of the handbook editions that suggests Filius Flitwick is in charge.
 
-The retriever failed to select section 1 of the 2004 staff handbook and instead selected unrelated communications sections and log entries.
+The retriever does not select section 1 of the 2004 handbook (the staff roster), which is the only record naming the Headmistress. The roster is a table of names and roles with few words in common with "head of Hogwarts", so neither BM25 nor the embedding ranks it highly, and the reranker never sees it.
 
-The generator abstained appropriately, but the overall answer was incorrect because the required evidence was absent.
+Potential improvements include indexing section titles and table headers as separate searchable text, query expansion ("head" → "Headmistress") and a second retrieval attempt when the model abstains.
 
-Potential improvements include better query expansion, section-title weighting and secondary retrieval attempts.
+### Failure 2 — Soft Metadata Filter Loses the Date
 
-### Failure 2 — Incorrect Temporal Reasoning
+**Query:** Which ward stone had the weakest core in December 2004?
 
-**Query:** What time is student curfew now?
+**Expected:** WS-3 at 81% (autumn entry 31, 2004-12-06).
 
-**Expected:** 20:00.
+**Generated:** WS-2.
 
-**Generated:** 21:00.
+The retriever selects the spring inspection entry, which says WS-2 was weakest at 84%, and misses the December inspection. Metadata filtering is only an extra ranking signal, so the "December 2004" constraint can be outranked by a semantically similar older entry. Plan validation enforces dates for aggregation questions, but the RAG path does not.
 
-All required sources were retrieved, including the October 2004 log explicitly overriding the previous curfew policy.
+Potential improvements include applying explicit date constraints as a strict filter when the question states a month, falling back to soft ranking only when the strict filter returns nothing.
 
-Despite receiving the correct evidence, the generator selected an outdated rule.
+### Failure 3 — Multi-hop Reasoning with the Evidence Present
 
-Potential improvements include explicit temporal conflict resolution, policy extraction and stronger generation models.
+**Query:** Was the Level 2 lockdown protocol fully followed in October 2004?
 
-### Failure 3 — Incorrect Aggregation Planning
+**Expected:** No. Nugget the Niffler was left outside his enclosure, but the 2004 handbook requires all creatures to be secured.
 
-**Query:** spring lockdowns count
+**Generated:** Yes, the Level 2 lockdown protocol was fully followed.
 
-**Expected:** 1.
+Both required sources (autumn entry 15 and handbook section 5) are in the context. The model has to compare each handbook requirement with what the log reports, and the 3B model does not. Before the prompt fix it answered "I don't know"; now it answers, but wrongly.
 
-**Generated:** 14 matching log entries.
-
-The router correctly selected aggregation. However, the planner supplied lockdown-related numeric fields while leaving the metadata tag filter empty.
-
-The count operation ignored those numeric fields and counted every spring log entry.
-
-Potential improvements include operation-specific schemas, stricter plan validation and verification that all question constraints are represented in the execution plan.
+Potential improvements include a stronger generation model, or a decomposition step that lists the handbook requirements and checks each one against the log entry.
 
 ## 14. Limitations
 
-- The local 3B generation model struggles with temporal reasoning and multi-hop questions.
-- Retrieval coverage does not measure evidence precision.
+- The local 3B generation model struggles with multi-hop questions.
+- Policy topics (curfew, Quidditch practice limit, W-47) and their question patterns are written by hand. A new rule that changes over time needs a new entry in `POLICY_TOPICS`.
+- Question constraints are extracted with rules and synonym lists. Unusual wordings ("how active was the groundskeeper") are not recognised as counting questions.
+- The fixes were designed after inspecting failures on the evaluation set, and the dataset is small. The improvements may not transfer fully to new questions.
 - Citation validation does not guarantee factual entailment.
-- Structured execution depends on the correctness of LLM-generated plans.
+- Structured execution still depends on the LLM choosing the operation, item and event correctly.
 - Offline numerical extraction may omit or misclassify facts.
 - Regex-based injection detection may miss unfamiliar attacks or flag legitimate content.
 - The confidence field is model-generated and is not statistically calibrated.
-- The evaluation dataset is small and was also used during pipeline development.
-- Individual and batch judging were both used, with limited agreement testing.
-- Independent human verification remains incomplete.
+- Judge verdicts vary between runs, and some judge errors are known (see Judge Validation).
+- Independent human verification of judge verdicts on the current results is still to be done.
 - FastAPI and frontend deployment were not implemented.
 - Separate persistent runtime logging for ordinary interactive queries was not implemented. Benchmark execution records are saved independently.

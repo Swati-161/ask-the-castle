@@ -10,7 +10,8 @@ from evaluation.retrieval_metrics import (
 )
 
 from evaluation.source_matching import (
-    calculate_retrieval_hit
+    calculate_retrieval_hit,
+    mean_citation_precision
 )
 
 
@@ -79,6 +80,13 @@ def calculate_routing_metrics(records):
         "reference_citation_coverage": (
             mean(citation_hits)
             if citation_hits else None
+        ),
+
+        "citation_precision": mean_citation_precision(records),
+
+        "routing_override_rate": mean(
+            r.get("routing_override_used", False)
+            for r in records
         ),
 
         "abstention_rate": mean(

@@ -1,14 +1,14 @@
 {
   "total_queries": 84,
   "eligible_queries": 78,
-  "successful_retrievals": 52,
-  "retrieval_hit_rate": 0.6666666666666666,
+  "successful_retrievals": 54,
+  "retrieval_hit_rate": 0.6923076923076923,
   "original_hit_rate": 0.7307692307692307,
-  "variant_hit_rate": 0.6346153846153846,
-  "average_context_tokens": 632.6309523809524,
-  "average_retrieval_latency": 0.696065022837415,
+  "variant_hit_rate": 0.6730769230769231,
+  "average_context_tokens": 641.5595238095239,
+  "average_retrieval_latency": 0.9818398511464087,
   "per_type_hit_rate": {
-    "version_conflict": 0.8333333333333334,
+    "version_conflict": 1.0,
     "multi_chunk": 0.6666666666666666,
     "multi_hop": 0.3333333333333333,
     "keyword_lookup": 0.6666666666666666,
@@ -19,25 +19,27 @@
     "unanswerable": null
   },
   "selected_routes": {
-    "rag": 63,
-    "aggregation": 13,
+    "rag": 67,
+    "aggregation": 9,
     "inventory": 8
   },
   "executed_routes": {
-    "rag": 70,
-    "aggregation": 9,
+    "rag": 71,
+    "aggregation": 8,
     "inventory": 5
   },
-  "structured_attempts": 21,
-  "structured_successes": 14,
-  "structured_execution_rate": 0.6666666666666666,
-  "structured_fallback_rate": 0.08333333333333333,
+  "structured_attempts": 17,
+  "structured_successes": 13,
+  "structured_execution_rate": 0.7647058823529411,
+  "structured_fallback_rate": 0.047619047619047616,
   "router_fallback_rate": 0,
-  "reference_citation_coverage": 0.3974358974358974,
-  "abstention_rate": 0.2619047619047619,
-  "average_routing_latency": 1.3599559260487912,
-  "average_planning_latency": 0.5249734389778625,
-  "average_latency_seconds": 11.045820847737126,
-  "average_input_tokens": 1605.3690476190477,
-  "average_output_tokens": 226.03571428571428
+  "reference_citation_coverage": 0.5897435897435898,
+  "citation_precision": 0.6331168831168831,
+  "routing_override_rate": 0.047619047619047616,
+  "abstention_rate": 0.047619047619047616,
+  "average_routing_latency": 1.621460771387709,
+  "average_planning_latency": 0.47929468700091266,
+  "average_latency_seconds": 11.98178649455492,
+  "average_input_tokens": 1407.7261904761904,
+  "average_output_tokens": 212.16666666666666
 }

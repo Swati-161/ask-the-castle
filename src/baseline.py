@@ -3,6 +3,10 @@ from src.llm import generate_response, LLMResponse
 from src.data_loader import load_documents
 
 
+# The full dataset is ~7,500 prompt tokens, so the default
+# 4,096-token window would silently truncate it.
+FULL_CONTEXT_NUM_CTX = 16384
+
 FULL_CONTEXT_SYSTEM_PROMPT = """
 You are a Hogwarts staff records assistant.
 
@@ -46,7 +50,8 @@ def full_context_baseline(
 
     return generate_response(
         system_prompt=FULL_CONTEXT_SYSTEM_PROMPT,
-        user_prompt=user_prompt
+        user_prompt=user_prompt,
+        num_ctx=FULL_CONTEXT_NUM_CTX
     )
 
 

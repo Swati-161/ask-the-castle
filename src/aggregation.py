@@ -128,9 +128,17 @@ def aggregate_logs(question, df, numeric_df):
 
             count = len(filtered)
 
+            matches = "; ".join(
+                f"{row.date:%Y-%m-%d} ({row.source_id})"
+                for row in filtered.sort_values("date").itertuples()
+            )
+
             return {
                 "supported": True,
-                "answer": f"{count} matching log entries.",
+                "answer": (
+                    f"{count} matching log entries"
+                    + (f": {matches}." if matches else ".")
+                ),
                 "sources": filtered["source_id"].unique().tolist(),
                 "count": count,
                 "plan": plan
@@ -148,8 +156,11 @@ def aggregate_logs(question, df, numeric_df):
                 "coverage", "temperature"
             }
 
+            plan["unit"] = resolve_unit(numeric_df, plan)
+
             if (
-                plan["unit"] in unsafe_units
+                plan["unit"] is None
+                or plan["unit"] in unsafe_units
                 or plan["event"] in unsafe_events
             ):
                 return unsupported
@@ -191,6 +202,31 @@ def load_numeric_facts():
     df["date"] = pd.to_datetime(df["date"])
 
     return df
+
+def resolve_unit(numeric_df, plan):
+    """
+    Return the unit actually recorded for the planned item and
+    event. A planner unit that never occurs with them is replaced
+    only when the data has a single unit to choose from.
+    """
+
+    units = set(numeric_df[
+        (numeric_df["item"] == plan["item"])
+        & (numeric_df["event"] == plan["event"])
+    ]["unit"])
+
+    if plan["unit"] in units:
+        return plan["unit"]
+
+    if len(units) == 1:
+        unit = units.pop()
+        plan.setdefault("plan_corrections", []).append(
+            f"replaced unit={plan['unit']} with recorded unit={unit}"
+        )
+        return unit
+
+    return None
+
 
 def filter_numeric_facts(df, plan):
 

@@ -3,6 +3,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, ValidationError
 
 from src.llm import generate_response
+from src.question_constraints import has_aggregation_cue
 
 
 class RoutingDecision(BaseModel):
@@ -56,6 +57,7 @@ def route_query(question: str) -> dict:
     )
 
     fallback_used = False
+    override_used = False
 
     try:
 
@@ -72,9 +74,25 @@ def route_query(question: str) -> dict:
 
         fallback_used = True
 
+    if (
+        decision.route == "aggregation"
+        and not has_aggregation_cue(question)
+    ):
+
+        decision = RoutingDecision(
+            route="rag",
+            reason=(
+                "Aggregation needs a counting or totalling cue; "
+                f"router said: {decision.reason}"
+            )
+        )
+
+        override_used = True
+
     return {
         **decision.model_dump(),
         "routing_fallback_used": fallback_used,
+        "routing_override_used": override_used,
         "routing_latency": response.latency,
         "routing_input_tokens": response.input_tokens,
         "routing_output_tokens": response.output_tokens

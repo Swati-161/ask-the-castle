@@ -7,3 +7,4 @@ groq
 pandas
 chromadb
 rank-bm25
+pydantic

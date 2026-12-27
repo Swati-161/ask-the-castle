@@ -21,7 +21,11 @@ class RoutedRAG:
     def __init__(self, use_security=False):
         self.use_security = use_security
 
-        self.rag = GroundedRAG(use_rewriting=False,use_security=use_security)
+        self.rag = GroundedRAG(
+            use_rewriting=False,
+            use_security=use_security,
+            use_policy_resolution=True
+        )
 
         self.logs = load_logs()
         self.numeric_facts = load_numeric_facts()
@@ -119,6 +123,9 @@ class RoutedRAG:
             "routing_reason": routing["reason"],
             "routing_fallback_used": routing[
                 "routing_fallback_used"
+            ],
+            "routing_override_used": routing[
+                "routing_override_used"
             ],
             "structured_fallback_used": fallback_used,
 

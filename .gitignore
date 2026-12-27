@@ -16,3 +16,5 @@ __pycache__/
 # Generated embeddings and vector database
 data/processed/*.npy
 data/processed/chroma/
+
+results_archive

@@ -9,6 +9,8 @@ from ollama import Client
 load_dotenv()
 
 MODEL_NAME = os.getenv("OLLAMA_MODEL", "qwen2.5:3b")
+
+DEFAULT_NUM_CTX = 4096
 OLLAMA_HOST = os.getenv(
     "OLLAMA_HOST",
     "http://localhost:11434"
@@ -32,7 +34,8 @@ def generate_response(
     system_prompt: str,
     user_prompt: str,
     output_schema: dict | None = None,
-    model_name: str = MODEL_NAME
+    model_name: str = MODEL_NAME,
+    num_ctx: int = DEFAULT_NUM_CTX
 ) -> LLMResponse:
 
     start_time = time.perf_counter()
@@ -51,7 +54,7 @@ def generate_response(
         ],
         options={
             "temperature": 0.0,
-            "num_ctx": 4096 if model_name == "qwen2.5:3b" else 16384,
+            "num_ctx": num_ctx,
             "num_predict": 512
         },
         format=output_schema,

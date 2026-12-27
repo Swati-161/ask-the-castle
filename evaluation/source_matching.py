@@ -104,6 +104,49 @@ def calculate_retrieval_hit(
     return expected.issubset(retrieved)
 
 
+def calculate_citation_precision(
+    reference_sources: list[str],
+    cited_sources: list[str]
+) -> float | None:
+    """Share of cited sources that are reference sources."""
+
+    if not reference_sources or not cited_sources:
+        return None
+
+    if any(
+        source.endswith("(metadata)")
+        for source in reference_sources
+    ):
+        return None
+
+    expected = {
+        normalize_source(source)
+        for source in reference_sources
+    }
+
+    cited = {
+        normalize_source(source)
+        for source in cited_sources
+    }
+
+    return len(cited & expected) / len(cited)
+
+
+def mean_citation_precision(records) -> float | None:
+
+    values = [
+        calculate_citation_precision(
+            record["reference_sources"],
+            record["sources"]
+        )
+        for record in records
+    ]
+
+    values = [value for value in values if value is not None]
+
+    return sum(values) / len(values) if values else None
+
+
 if __name__ == "__main__":
 
     print("Inventory mapping:")

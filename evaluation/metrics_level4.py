@@ -8,7 +8,8 @@ from evaluation.retrieval_metrics import (
 )
 
 from evaluation.source_matching import (
-    calculate_retrieval_hit
+    calculate_retrieval_hit,
+    mean_citation_precision
 )
 
 
@@ -43,6 +44,8 @@ def calculate_grounded_metrics(records):
             mean(citation_hits)
             if citation_hits else None
         ),
+
+        "citation_precision": mean_citation_precision(records),
 
         "answered_citation_validity": (
             mean(r["citations_valid"] for r in answered_records)
