@@ -563,9 +563,11 @@ These are three failures that remain after the fixes.
 
 **Generated:** "I don't know" for the original. For the variant, a description of the handbook editions that suggests Filius Flitwick is in charge.
 
-The retriever does not select section 1 of the 2004 handbook (the staff roster), which is the only record naming the Headmistress. The roster is a table of names and roles with few words in common with "head of Hogwarts", so neither BM25 nor the embedding ranks it highly, and the reranker never sees it.
+Section 1 of the 2004 handbook (the staff roster) names the Headmistress. Dense search ranks it 2nd, and hybrid retrieval places it 3rd among the candidates. The cross-encoder reranker then moves it down to 9th, so it does not fit within the 800-token context. The same happens for the variant.
 
-Potential improvements include indexing section titles and table headers as separate searchable text, query expansion ("head" → "Headmistress") and a second retrieval attempt when the model abstains.
+The reranker prefers sections that mention Hogwarts in prose, such as the communications sections and the handbook preambles. The roster is mostly a table of names and roles, and it uses the word "Headmistress" rather than "head".
+
+Potential improvements include combining the reranker score with the hybrid retrieval score instead of relying on the reranker alone, rendering table rows as plain sentences before indexing, and query expansion ("head" → "Headmistress").
 
 ### Failure 2 — Soft Metadata Filter Loses the Date
 
@@ -575,9 +577,11 @@ Potential improvements include indexing section titles and table headers as sepa
 
 **Generated:** WS-2.
 
-The retriever selects the spring inspection entry, which says WS-2 was weakest at 84%, and misses the December inspection. Metadata filtering is only an extra ranking signal, so the "December 2004" constraint can be outranked by a semantically similar older entry. Plan validation enforces dates for aggregation questions, but the RAG path does not.
+The December inspection is among the retrieved candidates, ranked 10th by hybrid retrieval. The reranker moves it up to 5th, but the four chunks above it fill the 800-token context. The top-ranked chunk is the spring inspection, which says WS-2 was weakest at 84%.
 
-Potential improvements include applying explicit date constraints as a strict filter when the question states a month, falling back to soft ranking only when the strict filter returns nothing.
+Neither hybrid retrieval nor the reranker treats "December 2004" as a requirement. The metadata filter used in this pipeline only recognises terms, term days and handbook editions, and it is only an extra ranking signal.
+
+A potential improvement is to recognise months in the question and apply them as a strict date filter, falling back to soft ranking when no record matches. In the separate retrieval strategy comparison, a strict metadata filter answered this question correctly with WS-3. It was not adopted in the final pipeline because it can drop handbook sections that have no date, which hurt multi-hop questions.
 
 ### Failure 3 — Multi-hop Reasoning with the Evidence Present
 
@@ -603,6 +607,3 @@ Potential improvements include a stronger generation model, or a decomposition s
 - Regex-based injection detection may miss unfamiliar attacks or flag legitimate content.
 - The confidence field is model-generated and is not statistically calibrated.
 - Judge verdicts vary between runs, and some judge errors are known (see Judge Validation).
-- Independent human verification of judge verdicts on the current results is still to be done.
-- FastAPI and frontend deployment were not implemented.
-- Separate persistent runtime logging for ordinary interactive queries was not implemented. Benchmark execution records are saved independently.
