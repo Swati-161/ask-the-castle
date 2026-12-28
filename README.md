@@ -486,6 +486,34 @@ The full-context baseline was re-run with the same `num_ctx=16384` setting and u
 
 Cross-encoder reranking provided the largest retrieval improvement among the Level 3 configurations.
 
+### Retrieval Strategy Comparison
+
+A separate experiment compares seven retrieval strategies end to end. Every strategy feeds the same Level 4 grounded generator within the 800-token budget. Routing, query rewriting, policy resolution and security screening are disabled, so retrieval is the only difference between rows.
+
+| Strategy | Hit Rate | Answer Accuracy | Robustness | Citation Coverage | Citation Precision | Retrieval Latency |
+|---|---:|---:|---:|---:|---:|---:|
+| Dense only | 50.00% | 38.10% | 7.14% | 35.90% | 55.35% | 0.07 s |
+| BM25 only | 42.31% | 46.43% | 14.29% | 30.77% | 51.88% | 0.05 s |
+| Hybrid (dense + BM25) | 51.28% | 48.81% | 17.86% | 44.87% | 55.29% | 0.04 s |
+| Hybrid + metadata signal | 60.26% | 55.95% | 25.00% | 48.72% | 57.21% | 0.04 s |
+| Hybrid + reranking | 67.95% | 70.24% | 35.71% | 56.41% | 57.06% | 0.66 s |
+| Hybrid + metadata signal + reranking | 67.95% | 67.86% | 28.57% | 56.41% | 56.73% | 0.66 s |
+| Hybrid + strict metadata filter + reranking | 69.23% | 69.05% | 39.29% | 60.26% | 62.19% | 0.50 s |
+
+- **Reranking gives the largest gain.** Adding it to hybrid retrieval raises accuracy from 41/84 to 59/84 (exact McNemar p ≈ 0.002), at about 0.6 s of extra retrieval time.
+- **Hybrid search beats either method alone.** The gain over dense only is not statistically significant (p ≈ 0.16). BM25 has the lowest hit rate but more correct answers than dense.
+- **The metadata signal helps only without reranking.** It raises hit rate from 51.28% to 60.26%. With reranking, it changes the selected context for only 2 of 84 queries.
+- **The three reranked strategies are within noise of each other.** The strict filter scores best on `metadata_filter` questions (83% accuracy) but worse on `multi_hop` (47%), since it can drop handbook sections that have no author or date.
+- **Reranking hurts `prompt_injection` questions.** Accuracy falls from 3/3 with hybrid search to 1/3, because the reranker pushes the staff roster out of the context.
+
+Notes on this comparison:
+
+- It uses an extended metadata filter that also recognises authors, months and month abbreviations. This filter is not yet part of the committed pipeline, which is why "Hybrid + metadata signal" scores higher here than "Hybrid + metadata" in the Level 3 ablation above.
+- The "Hybrid + metadata signal + reranking" answers are reused from the Level 4 grounded run. The extended filter selected the same context for all 84 queries, so the generator input was identical.
+- The judge is slightly inconsistent: on 82 identical contexts that produced identical answers, 3 verdicts differed between two strategies.
+
+Per-type results are in `results/retrieval_ablation/report.md`.
+
 ### Final Pipeline vs Full-Context Baseline
 
 | Metric | Full Context | Hardened Pipeline |
