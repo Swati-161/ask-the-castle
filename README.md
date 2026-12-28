@@ -419,7 +419,6 @@ For configurations involving multiple LLM calls, token usage includes applicable
 GPT-OSS-120B is used as the answer correctness judge.
 
 - Batch judging achieved 95% agreement with individual judging on a sample of 20 answers.
-- An earlier AI-assisted review of 10 answers is not an independent human check and is not counted. `results/manual_review.json` still holds that earlier review and has to be redone by hand on the current results with `python -m evaluation.manual_review`.
 
 Known judge problems seen in the current results:
 
