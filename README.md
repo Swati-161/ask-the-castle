@@ -428,8 +428,6 @@ Known judge problems seen in the current results:
 
 ## 11. Evaluation Results
 
-All results below come from the second evaluation run, after the fixes described in Levels 4 and 5. Levels 2 and 3 and the no-context baseline use code that did not change and were not re-run. The first run is archived in `results_archive/2026-12-26_before_fixes/`.
-
 ### Overall Comparison
 
 | Configuration | Answer Accuracy | Source Hit Rate | Robustness | Citation Coverage | Citation Precision | Latency |
@@ -443,21 +441,6 @@ All results below come from the second evaluation run, after the fixes described
 | L4 — Grounded + rewriting | 66.67% | 67.95% | 32.14% | 57.69% | 55.64% | 11.08 s |
 | L5 — Routed | 77.38% | 69.23% | 53.57% | 58.97% | 63.31% | 11.98 s |
 | L6 — Hardened | 77.38% | 70.51% | 50.00% | 60.26% | 64.69% | 10.96 s |
-
-Model: Qwen2.5-3B through Ollama for generation, routing and planning. Judge: GPT-OSS-120B through Groq.
-
-### Changes from the First Run
-
-| Configuration | First run accuracy | Second run accuracy | First run citation coverage | Second run citation coverage |
-|---|---:|---:|---:|---:|
-| L1 — Full context | 36.90% | 41.67% | N/A | N/A |
-| L4 — Grounded | 42.86% | 67.86% | 37.18% | 56.41% |
-| L5 — Routed | 42.86% | 77.38% | 39.74% | 58.97% |
-| L6 — Hardened | 42.86% | 77.38% | 42.31% | 60.26% |
-
-The first run's Level 6 citation coverage (42.31%) and hit rate (67.95%) were inflated by six wrong counting answers that cited every entry of the term. Counting those answers as uncited gives a corrected 34.62% coverage and 60.26% hit rate for the first run. In the second run, count answers cite only their matching entries, so the reported figures need no correction.
-
-The full-context baseline was re-run with the same `num_ctx=16384` setting and used the same 7,479 average input tokens. Its verdicts still changed on 8 of 84 queries (net +4 correct), which shows the run-to-run noise from generation and judging.
 
 ### Per-Type Answer Accuracy
 
